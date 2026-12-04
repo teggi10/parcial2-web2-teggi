@@ -8,6 +8,17 @@ require_once __DIR__ . '/includes/conexion.php';
 // Filtro de busqueda por nombre (parametro GET) con CONSULTA PREPARADA.
 $buscar = trim($_GET['buscar'] ?? '');
 
+// Cookie: recordar el ultimo filtro consultado (preferencia del cliente, 30 dias).
+if (isset($_GET['buscar'])) {
+    if ($buscar !== '') {
+        setcookie('ultimo_filtro', $buscar, time() + 60 * 60 * 24 * 30, '/');
+    } else {
+        setcookie('ultimo_filtro', '', time() - 3600, '/');   // "Limpiar" borra la cookie
+    }
+} elseif (!empty($_COOKIE['ultimo_filtro'])) {
+    $buscar = trim($_COOKIE['ultimo_filtro']);                 // recupera el ultimo filtro
+}
+
 if ($buscar !== '') {
     $sql  = "SELECT * FROM actores WHERE nombre LIKE ? ORDER BY tipo, nombre";
     $stmt = mysqli_prepare($conexion, $sql);
@@ -34,7 +45,7 @@ require_once __DIR__ . '/components/header.php';
                 <input type="text" name="buscar" placeholder="Buscar actor..." value="<?= e($buscar) ?>">
                 <button type="submit" class="boton-enviar">Buscar</button>
 <?php if ($buscar !== ''): ?>
-                <a href="reparto.php" class="boton-enviar">Limpiar</a>
+                <a href="reparto.php?buscar=" class="boton-enviar">Limpiar</a>
 <?php endif; ?>
             </form>
 
