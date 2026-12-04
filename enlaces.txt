@@ -1,0 +1,18 @@
+Segundo Parcial - Programacion Web II
+Alumno: Mateo Teggi
+
+1) Repositorio GitHub (con el historial de commits del proyecto):
+   https://github.com/teggi10/parcial2-web2-teggi
+
+2) Despliegue en InfinityFree (sitio + base de datos MySQL operativa en la nube):
+   (completar con la URL una vez desplegado)
+
+------------------------------------------------------------
+Como ejecutar en local (XAMPP):
+  1. Copiar la carpeta del proyecto a  C:\xampp\htdocs\
+  2. Iniciar Apache y MySQL desde el Panel de Control de XAMPP.
+  3. En phpMyAdmin (http://localhost/phpmyadmin) importar  database/database.sql
+     (crea la base guardianes_db con la tabla y los registros de prueba).
+  4. Abrir  http://localhost/TeggiMateo/index.php
+  5. Panel de administracion:  http://localhost/TeggiMateo/admin/login.php
+     Usuario de prueba:  admin   /   admin123
