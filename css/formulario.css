@@ -1,0 +1,163 @@
+/* ============================================================
+   FORMULARIO Y PAGINAS DE MENSAJE
+   Estilos especificos del formulario de contacto y de las
+   paginas de confirmacion y error (404).
+   Se enlaza solo en contacto, confirmacion y 404.
+   ============================================================ */
+
+.formulario {
+    display: flex;
+    flex-direction: column;   /* apila los campos en columna */
+    gap: 18px;
+    max-width: 500px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    color: var(--neon-violeta);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.campo input,
+.campo textarea {
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    color: var(--texto);
+    background-color: #130330;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 10px 12px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.campo textarea {
+    resize: vertical;   /* solo se puede agrandar hacia abajo, no romper el ancho */
+}
+
+/* :focus = cuando el campo esta seleccionado. Glow para dar feedback al usuario. */
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--neon-naranja);
+    box-shadow: var(--glow-naranja);
+}
+
+.boton-enviar {
+    font-family: var(--fuente-titulo);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--fondo);
+    background-color: var(--neon-naranja);
+    border: none;
+    border-radius: 4px;
+    padding: 12px 24px;
+    cursor: pointer;
+    align-self: flex-start;
+    text-decoration: none;          /* por si se usa en un <a> (confirmacion / 404) */
+    display: inline-block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton-enviar:hover {
+    box-shadow: var(--glow-naranja);
+    transform: translateY(-2px);    /* pequeña animacion al pasar el mouse */
+}
+
+/* Pagina de confirmacion / error: mensaje centrado */
+.mensaje-centrado {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Codigo de error grande (pagina 404) */
+.codigo-error {
+    font-family: var(--fuente-titulo);
+    font-size: 6rem;
+    font-weight: 800;
+    color: var(--neon-violeta);
+    text-shadow: var(--glow-violeta);
+    margin-bottom: 10px;
+}
+
+/* ============================================================
+   RESPONSIVE — móvil (768px o menos)
+   ============================================================ */
+@media (max-width: 768px) {
+    .formulario {
+        max-width: 100%;   /* el formulario usa todo el ancho disponible */
+    }
+
+    .codigo-error {
+        font-size: 4rem;   /* el 404 gigante se achica en pantallas chicas */
+    }
+}
+
+/* Select del formulario (mismo look que los inputs) */
+.campo select {
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    color: var(--texto);
+    background-color: #130330;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 10px 12px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.campo select:focus {
+    outline: none;
+    border-color: var(--neon-naranja);
+    box-shadow: var(--glow-naranja);
+}
+
+/* Lista de errores de validacion (pagina de confirmacion) */
+.lista-errores {
+    list-style: none;
+    padding: 0;
+    margin: 16px auto;
+    max-width: 480px;
+}
+
+.lista-errores li {
+    background-color: #2a0d0d;
+    border-left: 4px solid #ff4d4d;
+    color: #ffb3b3;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 0 4px 4px 0;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+/* Caja de resumen del mensaje enviado */
+.resumen {
+    text-align: left;
+    max-width: 480px;
+    margin: 24px auto;
+    background-color: #130330;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.resumen h3 {
+    font-family: var(--fuente-titulo);
+    color: var(--neon-violeta);
+    text-shadow: var(--glow-violeta);
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.resumen p {
+    color: #c0c0e0;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,282 @@
+/* ============================================================
+   COMPONENTES DE CONTENIDO
+   Piezas reutilizables de las paginas de contenido: hero,
+   tarjetas, aside, listas, tabla, redes y reproductor.
+   Se enlaza en las paginas que las usan (no en confirmacion/404).
+   ============================================================ */
+
+/* .panel = look de "panel" compartido (fondo, borde, radio, padding).
+   Se combina en el HTML: <article class="tarjeta panel">, <aside class="panel">.
+   Asi el estilo comun vive UNA sola vez y no se repite. */
+.panel {
+    background-color: #130330;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+/* --- Hero (portada del index) --- */
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+    background-color: var(--fondo-panel);
+    border: 1px solid var(--neon-violeta);
+    box-shadow: var(--glow-violeta);   /* el panel entero brilla en violeta */
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.hero img {
+    width: 100%;
+    max-height: 480px;
+    /* 'contain' muestra el poster COMPLETO sin recortarlo (antes 'cover' lo cortaba). */
+    object-fit: contain;
+    background-color: #0a0118;
+    display: block;
+}
+
+.hero-texto {
+    padding: 25px 20px;
+}
+
+.hero-texto h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 1.6rem;
+    color: var(--neon-naranja);
+    text-shadow: var(--glow-naranja);
+    margin-bottom: 12px;
+}
+
+.hero-texto p {
+    font-size: 1rem;
+    color: #c0c0e0;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* --- Tarjetas (reparto) --- */
+.tarjetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Solo lo que hace unica a la tarjeta; el fondo/borde vienen de .panel */
+.tarjeta {
+    flex: 1 1 280px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Al pasar el mouse, la tarjeta se eleva y brilla en violeta. */
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--glow-violeta);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    background-color: #2a1a4e;
+}
+
+.tarjeta h3 {
+    font-size: 1rem;
+    color: #e8870a;
+    margin-bottom: 4px;
+    margin-top: 0;
+}
+
+.tarjeta p.personaje {
+    color: #c080f0;
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.tarjeta p {
+    color: #a0a0c0;
+    font-size: 0.9rem;
+}
+
+/* --- Layout de texto + aside --- */
+.contenido-con-aside {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.contenido-con-aside .texto-principal {
+    flex: 2;
+}
+
+/* Solo lo propio del aside; el fondo/borde vienen de .panel */
+aside {
+    flex: 1;
+    min-width: 220px;
+}
+
+aside h3 {
+    font-size: 0.95rem;
+    color: #e8870a;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+aside ul li {
+    color: #a0a0c0;
+    font-size: 0.9rem;
+    padding: 6px 0;
+    border-bottom: 1px solid #2a1a4e;
+}
+
+aside ul li strong {
+    color: #c080f0;
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+}
+
+/* --- Lista destacada (curiosidades / premios) --- */
+.lista-destacada {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-destacada li {
+    background-color: #130330;
+    border-left: 4px solid #c080f0;
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 0 4px 4px 0;
+    color: #c0c0e0;
+    font-size: 0.95rem;
+}
+
+.lista-destacada li strong {
+    color: #e8870a;
+}
+
+/* --- Tabla --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table th {
+    background-color: #1f0550;
+    color: #e8870a;
+    font-size: 0.85rem;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 2px solid #e8870a;
+}
+
+table td {
+    padding: 10px 16px;
+    color: #c0c0e0;
+    border-bottom: 1px solid #2a1a4e;
+    font-size: 0.9rem;
+}
+
+/* --- Redes sociales --- */
+.redes {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.redes a {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #1f0550;
+    color: #c080f0;
+    text-decoration: none;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.redes a:hover {
+    background-color: var(--neon-naranja);
+    color: var(--fondo);
+}
+
+.img-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #1f0550;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4040a0;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    border: 1px dashed var(--borde);
+}
+
+/* --- Reproductor de audio embebido (Spotify) --- */
+.reproductor {
+    margin-top: 20px;
+    border: 1px solid var(--neon-violeta);
+    box-shadow: var(--glow-violeta);
+    border-radius: 12px;
+    overflow: hidden;   /* recorta las esquinas del iframe al radio del contenedor */
+}
+
+.reproductor iframe {
+    display: block;
+}
+
+/* ============================================================
+   RESPONSIVE — móvil (768px o menos)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* El texto y el aside dejan de ir lado a lado: se apilan en una columna. */
+    .contenido-con-aside {
+        flex-direction: column;
+    }
+
+    /* Cada tarjeta ocupa el ancho completo (una sola columna). */
+    .tarjeta {
+        flex-basis: 100%;
+    }
+
+    /* La tabla achica fuente y padding para no desbordar el ancho. */
+    table th,
+    table td {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+
+    .hero-texto h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Etiqueta para destacar un actor (se muestra via condicional en reparto.php) */
+.tag {
+    display: inline-block;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--neon-naranja);
+    border: 1px solid var(--neon-naranja);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-left: 8px;
+    vertical-align: middle;
+}

@@ -1,0 +1,26 @@
+Primer Parcial - Programacion Web II
+Alumno: Mateo Teggi
+
+Repositorio de GitHub (con el historial de commits del avance del proyecto):
+https://github.com/teggi10/parcial-web2-teggi
+
+-----------------------------------------------------------------
+COMO EJECUTAR EL PROYECTO
+-----------------------------------------------------------------
+
+Opcion A - XAMPP / htdocs (servidor local recomendado):
+  1. Copiar la carpeta del proyecto (TeggiMateo) dentro de:
+         C:\xampp\htdocs\
+  2. Iniciar Apache desde el Panel de Control de XAMPP.
+  3. Abrir en el navegador:
+         http://localhost/TeggiMateo/index.php
+
+Opcion B - Servidor embebido de PHP (sin XAMPP):
+  1. Desde la carpeta del proyecto, ejecutar:
+         php -S localhost:8000
+  2. Abrir en el navegador:
+         http://localhost:8000/index.php
+
+El proyecto usa rutas relativas e includes con __DIR__, por lo que
+funciona tanto en la raiz del servidor como dentro de una subcarpeta
+de htdocs, sin necesidad de configuracion adicional.
