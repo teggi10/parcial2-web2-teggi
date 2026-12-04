@@ -161,3 +161,29 @@
     margin-bottom: 8px;
     font-size: 0.9rem;
 }
+
+/* Buscador del reparto (filtro por GET) */
+.buscador {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.buscador input {
+    flex: 1 1 220px;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    color: var(--texto);
+    background-color: #130330;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.buscador input:focus {
+    outline: none;
+    border-color: var(--neon-naranja);
+    box-shadow: var(--glow-naranja);
+}
