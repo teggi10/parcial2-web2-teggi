@@ -1,10 +1,16 @@
 <?php
 require_once __DIR__ . '/functions.php';
 
+// Sesion iniciada para reflejar el estado de login en el nav.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 // Valores por defecto por si una pagina no los define
 $titulo  = $titulo  ?? 'Guardianes de la Galaxia';
 $activa  = $activa  ?? '';
 $estilos = $estilos ?? ['estructura', 'componentes'];
+$base    = $base    ?? '';   // '' en la raiz del sitio, '../' en /admin/
 
 // Menu de navegacion: archivo (sin extension) => etiqueta visible
 $paginas = [
@@ -30,7 +36,7 @@ $paginas = [
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 
 <?php foreach ($estilos as $css): ?>
-    <link rel="stylesheet" href="css/<?= $css ?>.css">
+    <link rel="stylesheet" href="<?= $base ?>css/<?= $css ?>.css">
 <?php endforeach; ?>
 </head>
 <body>
@@ -42,7 +48,13 @@ $paginas = [
     <nav>
         <ul>
 <?php foreach ($paginas as $archivo => $etiqueta): ?>
-            <li><a href="<?= $archivo ?>.php"<?= $activa === $archivo ? ' class="activo"' : '' ?>><?= $etiqueta ?></a></li>
+            <li><a href="<?= $base ?><?= $archivo ?>.php"<?= $activa === $archivo ? ' class="activo"' : '' ?>><?= $etiqueta ?></a></li>
 <?php endforeach; ?>
+<?php if (!empty($_SESSION['admin'])): ?>
+            <li><a href="<?= $base ?>admin/index.php"<?= $activa === 'admin' ? ' class="activo"' : '' ?>>Panel Admin</a></li>
+            <li><a href="<?= $base ?>admin/logout.php">Salir</a></li>
+<?php else: ?>
+            <li><a href="<?= $base ?>admin/login.php"<?= $activa === 'admin' ? ' class="activo"' : '' ?>>Admin</a></li>
+<?php endif; ?>
         </ul>
     </nav>

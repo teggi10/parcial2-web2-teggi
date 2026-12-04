@@ -187,3 +187,45 @@
     border-color: var(--neon-naranja);
     box-shadow: var(--glow-naranja);
 }
+
+/* Mensajes flash (panel admin) */
+.flash {
+    max-width: 700px;
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+.flash-exito {
+    background-color: #0d2a16;
+    border-left: 4px solid #2ecc71;
+    color: #9be7b4;
+}
+.flash-error {
+    background-color: #2a0d0d;
+    border-left: 4px solid #ff4d4d;
+    color: #ffb3b3;
+}
+
+/* Checkbox del formulario de admin */
+.campo-check label {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--texto);
+    font-size: 0.95rem;
+}
+
+/* Boton "Eliminar" como enlace de peligro dentro de la tabla */
+.link-peligro {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.9rem;
+    padding: 0 0 0 10px;
+    text-decoration: underline;
+}
