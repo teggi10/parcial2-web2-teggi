@@ -5,7 +5,7 @@ Alumno: Mateo Teggi
    https://github.com/teggi10/parcial2-web2-teggi
 
 2) Despliegue en InfinityFree (sitio + base de datos MySQL operativa en la nube):
-   (completar con la URL una vez desplegado)
+   https://guardianes-teggi.infinityfreeapp.com/
 
 ------------------------------------------------------------
 Como ejecutar en local (XAMPP):
