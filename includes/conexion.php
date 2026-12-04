@@ -1,13 +1,26 @@
 <?php
 // ============================================================
 // Conexión centralizada a la base de datos MySQL (MySQLi).
+// Detecta el entorno: local (XAMPP) o nube (InfinityFree).
 // La incluyen con require_once todas las páginas que usan la BD.
 // ============================================================
 
-$db_host   = 'localhost';
-$db_user   = 'root';
-$db_pass   = '';            // XAMPP: root sin contraseña por defecto
-$db_nombre = 'guardianes_db';
+$host_actual = $_SERVER['HTTP_HOST'] ?? '';
+$en_local    = ($host_actual === 'localhost' || strpos($host_actual, '127.0.0.1') !== false);
+
+if ($en_local) {
+    // --- XAMPP local ---
+    $db_host   = 'localhost';
+    $db_user   = 'root';
+    $db_pass   = '';
+    $db_nombre = 'guardianes_db';
+} else {
+    // --- InfinityFree (completar con los datos del panel "MySQL Databases") ---
+    $db_host   = 'sqlXXX.infinityfree.com';
+    $db_user   = 'if0_XXXXXXXX';
+    $db_pass   = 'TU_PASSWORD_INFINITYFREE';
+    $db_nombre = 'if0_XXXXXXXX_guardianes';
+}
 
 $conexion = mysqli_connect($db_host, $db_user, $db_pass, $db_nombre);
 
