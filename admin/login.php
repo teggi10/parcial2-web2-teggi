@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/conexion.php';
 
 // Si ya esta logueado, directo al panel.
 if (admin_logueado()) {
@@ -10,14 +11,17 @@ if (admin_logueado()) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificar_csrf();   // el POST debe traer el token valido de la sesion
+
     $usuario = trim($_POST['usuario'] ?? '');
     $clave   = $_POST['password'] ?? '';
 
     if ($usuario === '' || $clave === '') {
         $error = 'Completá usuario y contraseña.';
-    } elseif ($usuario === ADMIN_USER && $clave === ADMIN_PASS) {
+    } elseif (validar_login($conexion, $usuario, $clave)) {
         session_regenerate_id(true);   // previene fijacion de sesion
-        $_SESSION['admin'] = true;
+        $_SESSION['admin']   = true;
+        $_SESSION['usuario'] = $usuario;
         set_flash('exito', 'Bienvenido al panel de administración.');
         header('Location: index.php');
         exit;
@@ -42,6 +46,7 @@ require_once __DIR__ . '/../components/header.php';
             </ul>
 <?php endif; ?>
             <form class="formulario" method="POST" action="login.php">
+                <?= csrf_field() ?>
                 <div class="campo">
                     <label for="usuario">Usuario</label>
                     <input type="text" id="usuario" name="usuario" required value="<?= e($_POST['usuario'] ?? '') ?>">

@@ -9,6 +9,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+verificar_csrf();   // el POST debe traer el token valido de la sesion
+
 $id = (int) ($_POST['id'] ?? 0);
 
 if ($id > 0) {

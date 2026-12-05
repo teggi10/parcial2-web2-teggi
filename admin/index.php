@@ -44,7 +44,8 @@ require_once __DIR__ . '/../components/header.php';
                         <td>
                             <a href="form.php?id=<?= (int) $a['id'] ?>">Editar</a>
                             <form method="POST" action="eliminar.php" style="display:inline"
-                                  onsubmit="return confirm('¿Eliminar a <?= e($a['nombre']) ?>?');">
+                                  onsubmit="return confirm(<?= e(json_encode('¿Eliminar a ' . $a['nombre'] . '?', JSON_UNESCAPED_UNICODE)) ?>);">
+                                <?= csrf_field() ?>
                                 <input type="hidden" name="id" value="<?= (int) $a['id'] ?>">
                                 <button type="submit" class="link-peligro">Eliminar</button>
                             </form>

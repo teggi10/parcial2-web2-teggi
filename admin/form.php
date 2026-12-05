@@ -25,6 +25,8 @@ if ($esEdicion && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verificar_csrf();   // el POST debe traer el token valido de la sesion
+
     // Saneamiento + recoleccion
     $actor['nombre']      = trim($_POST['nombre'] ?? '');
     $actor['personaje']   = trim($_POST['personaje'] ?? '');
@@ -77,6 +79,7 @@ require_once __DIR__ . '/../components/header.php';
             </ul>
 <?php endif; ?>
             <form class="formulario" method="POST" action="form.php<?= $esEdicion ? '?id=' . $id : '' ?>">
+                <?= csrf_field() ?>
                 <div class="campo">
                     <label for="nombre">Nombre</label>
                     <input type="text" id="nombre" name="nombre" required value="<?= e($actor['nombre']) ?>">

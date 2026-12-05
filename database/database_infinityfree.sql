@@ -25,3 +25,19 @@ INSERT INTO actores (nombre, personaje, descripcion, imagen, tipo, destacado) VA
 ('Lee Pace',       'Ronan el Acusador',       'Villano principal. Fanático Kree que busca destruir el planeta Xandar con el poder del Orbe.',                                                        'img/poster.jpg',        'secundario', 0),
 ('Michael Rooker', 'Yondu Udonta',            'Líder de los Ravagers y figura paterna de Peter Quill, con su icónica flecha controlada por silbidos.',                                               'img/poster.jpg',        'secundario', 0),
 ('Karen Gillan',   'Nebula',                  'Hermana adoptiva de Gamora e hija de Thanos. Antagonista secundaria con un profundo conflicto familiar.',                                             'img/poster.jpg',        'secundario', 0);
+
+-- ============================================================
+-- Tabla de usuarios del panel (login con password_hash / bcrypt)
+-- Usuario: admin   /   Contraseña: admin123 (guardada hasheada)
+-- ============================================================
+
+DROP TABLE IF EXISTS usuarios;
+
+CREATE TABLE usuarios (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    usuario  VARCHAR(50)  NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+INSERT INTO usuarios (usuario, password) VALUES
+('admin', '$2y$12$DxnF35Dnj4ezJF88u8d.wODgJh2rXmr7NhORVqWKReCtc74aYIO9S');
